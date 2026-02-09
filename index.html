@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet da Rua - Doces Feitos Direito</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVEGAÇÃO -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Sweet da Rua</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#quem-somos" class="nav-link" data-section="quem-somos">Quem Somos</a></li>
+                <li><a href="#produtos" class="nav-link" data-section="produtos">Produtos</a></li>
+                <li><a href="#onde" class="nav-link" data-section="onde">Onde Encontrar</a></li>
+                <li><a href="#feedback" class="nav-link" data-section="feedback">Feedback</a></li>
+                <li><a href="#contato" class="nav-link" data-section="contato">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HOME -->
+    <section id="home" class="section hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Sweet da Rua</h1>
+                <p class="slogan">feito na rua. feito direito.</p>
+                <p class="hero-text">Doces de qualidade, feitos com cuidado e transparência. Do vendedor ambulante para sua confiança.</p>
+                <button class="cta-button" onclick="scrollToSection('produtos')">Conheça os Produtos</button>
+            </div>
+            <div class="hero-image">
+                <img src="https://via.placeholder.com/400x300?text=Sweet+da+Rua" alt="Sweet da Rua">
+            </div>
+        </div>
+    </section>
+
+    <!-- QUEM SOMOS -->
+    <section id="quem-somos" class="section quem-somos">
+        <div class="container">
+            <h2>Quem Somos</h2>
+            <div class="content-box">
+                <p>Oi, eu sou o <strong>Lucas</strong>. Comecei a vender doces na rua porque acredito que qualidade e honestidade não têm que ser exclusivas de loja chique.</p>
+                <p>O projeto <strong>Sweet da Rua</strong> nasceu de uma ideia simples: transformar a venda ambulante em algo confiável, transparente e respeitoso.</p>
+                <h3>Nosso Compromisso</h3>
+                <ul class="commitment-list">
+                    <li>✓ Ingredientes selecionados</li>
+                    <li>✓ Higiene e cuidado em cada detalhe</li>
+                    <li>✓ Preço justo</li>
+                    <li>✓ Atendimento honesto</li>
+                    <li>✓ Espaço para sua opinião</li>
+                </ul>
+                <p style="margin-top: 20px; font-style: italic; color: #8b8b8b;">Não somos gourmet. Somos feito direito.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos" class="section produtos">
+        <div class="container">
+            <h2>Produtos</h2>
+            
+            <div class="produtos-grid">
+                <!-- BROWNIE -->
+                <div class="produto-card">
+                    <div class="produto-imagem">
+                        <img src="https://via.placeholder.com/300x250?text=Brownie" alt="Brownie">
+                    </div>
+                    <div class="produto-info">
+                        <h3>Brownie</h3>
+                        <p class="descricao">Denso, macio e com aquele ponto certo de chocolate.</p>
+                        <div class="ingredientes">
+                            <strong>Ingredientes principais:</strong>
+                            <p>Chocolate, manteiga, ovos, açúcar, farinha, cacau em pó</p>
+                        </div>
+                        <p class="nota">Os produtos podem variar conforme o dia</p>
+                    </div>
+                </div>
+
+                <!-- BRIGADEIRO -->
+                <div class="produto-card">
+                    <div class="produto-imagem">
+                        <img src="https://via.placeholder.com/300x250?text=Brigadeiro" alt="Brigadeiro">
+                    </div>
+                    <div class="produto-info">
+                        <h3>Brigadeiro</h3>
+                        <p class="descricao">Cremoso, doce na medida certa, com cobertura de granulado.</p>
+                        <div class="ingredientes">
+                            <strong>Ingredientes principais:</strong>
+                            <p>Leite condensado, chocolate em pó, manteiga, granulado</p>
+                        </div>
+                        <p class="nota">Os produtos podem variar conforme o dia</p>
+                    </div>
+                </div>
+
+                <!-- PRÓXIMO PRODUTO (SPOILER) -->
+                <div class="produto-card spoiler">
+                    <div class="produto-imagem">
+                        <img src="https://via.placeholder.com/300x250?text=Próximo+Produto" alt="Em Breve">
+                    </div>
+                    <div class="produto-info">
+                        <h3>Em Breve</h3>
+                        <p class="descricao">Estamos preparando uma nova surpresa deliciosa para você.</p>
+                        <div class="em-breve">
+                            <p>Acompanhe nosso Instagram para saber em primeira mão! 🎉</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ONDE ENCONTRAR -->
+    <section id="onde" class="section onde">
+        <div class="container">
+            <h2>Onde Me Encontrar</h2>
+            <div class="content-box">
+                <p style="margin-bottom: 30px; color: #666;">Geralmente você me encontra por aqui, mas os horários podem variar. Acompanhe o Instagram ou me chama no WhatsApp para saber onde vou estar!</p>
+                
+                <div class="locais-grid">
+                    <div class="local-card">
+                        <h3>📍 Praça Central</h3>
+                        <p><strong>Horário:</strong> Tardes</p>
+                        <p class="small">Geralmente de 14h em diante</p>
+                    </div>
+                    <div class="local-card">
+                        <h3>📍 Centro</h3>
+                        <p><strong>Horário:</strong> Sextas</p>
+                        <p class="small">Noites de sexta-feira</p>
+                    </div>
+                    <div class="local-card">
+                        <h3>📍 Saída da Escola</h3>
+                        <p><strong>Horário:</strong> Manhã</p>
+                        <p class="small">Horário de entrada e saída</p>
+                    </div>
+                </div>
+
+                <p style="margin-top: 30px; text-align: center; color: #8b8b8b; font-size: 14px;">
+                    💡 <strong>Dica:</strong> Me chama no WhatsApp para confirmar onde vou estar ou para encomendar!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section id="feedback" class="section feedback">
+        <div class="container">
+            <h2>O Que Você Acha?</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">Sua opinião é super importante. Deixe seu feedback e ajude a melhorar! 💙</p>
+            
+            <div class="feedback-container">
+                <form id="feedbackForm" class="feedback-form">
+                    <div class="form-group">
+                        <label for="nome">Seu Nome *</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="onde-comprou">Onde comprou? *</label>
+                        <input type="text" id="onde-comprou" name="onde-comprou" placeholder="Ex: Praça Central" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="horario">Aproximadamente que horário? *</label>
+                        <input type="text" id="horario" name="horario" placeholder="Ex: 15:30" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="produto">Qual produto você comprou? *</label>
+                        <select id="produto" name="produto" required>
+                            <option value="">-- Selecione --</option>
+                            <option value="Brownie">Brownie</option>
+                            <option value="Brigadeiro">Brigadeiro</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Qualidade do Produto *</label>
+                        <div class="rating-group">
+                            <input type="radio" id="qual-1" name="qualidade" value="1" required>
+                            <label for="qual-1">⭐</label>
+                            <input type="radio" id="qual-2" name="qualidade" value="2">
+                            <label for="qual-2">⭐⭐</label>
+                            <input type="radio" id="qual-3" name="qualidade" value="3">
+                            <label for="qual-3">⭐⭐⭐</label>
+                            <input type="radio" id="qual-4" name="qualidade" value="4">
+                            <label for="qual-4">⭐⭐⭐⭐</label>
+                            <input type="radio" id="qual-5" name="qualidade" value="5">
+                            <label for="qual-5">⭐⭐⭐⭐⭐</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preço *</label>
+                        <div class="rating-group">
+                            <input type="radio" id="preco-1" name="preco" value="1" required>
+                            <label for="preco-1">⭐</label>
+                            <input type="radio" id="preco-2" name="preco" value="2">
+                            <label for="preco-2">⭐⭐</label>
+                            <input type="radio" id="preco-3" name="preco" value="3">
+                            <label for="preco-3">⭐⭐⭐</label>
+                            <input type="radio" id="preco-4" name="preco" value="4">
+                            <label for="preco-4">⭐⭐⭐⭐</label>
+                            <input type="radio" id="preco-5" name="preco" value="5">
+                            <label for="preco-5">⭐⭐⭐⭐⭐</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Atendimento *</label>
+                        <div class="rating-group">
+                            <input type="radio" id="atend-1" name="atendimento" value="1" required>
+                            <label for="atend-1">⭐</label>
+                            <input type="radio" id="atend-2" name="atendimento" value="2">
+                            <label for="atend-2">⭐⭐</label>
+                            <input type="radio" id="atend-3" name="atendimento" value="3">
+                            <label for="atend-3">⭐⭐⭐</label>
+                            <input type="radio" id="atend-4" name="atendimento" value="4">
+                            <label for="atend-4">⭐⭐⭐⭐</label>
+                            <input type="radio" id="atend-5" name="atendimento" value="5">
+                            <label for="atend-5">⭐⭐⭐⭐⭐</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comentario">Deixe um comentário (opcional)</label>
+                        <textarea id="comentario" name="comentario" rows="4" placeholder="Sua opinião é valiosa..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button">Enviar Feedback</button>
+                </form>
+
+                <div id="feedbackMessage" class="feedback-message" style="display: none;">
+                    <p>✓ Obrigado pelo feedback! Sua opinião nos ajuda a crescer.</p>
+                </div>
+            </div>
+
+            <!-- FEEDBACKS RECEBIDOS -->
+            <div class="feedbacks-recebidos">
+                <h3>Feedbacks dos Clientes</h3>
+                <div id="feedbacksList" class="feedbacks-list">
+                    <!-- Os feedbacks aparecem aqui -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="section contato">
+        <div class="container">
+            <h2>Quer Conversar?</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 40px;">Quer encomendar, indicar para uma festa ou saber onde vou estar? Me chama!</p>
+            
+            <div class="contato-grid">
+                <a href="https://wa.me/5599999999999" target="_blank" class="contato-card whatsapp">
+                    <h3>WhatsApp</h3>
+                    <p>+99 9999-99999</p>
+                    <p class="cta-text">Clique para conversar →</p>
+                </a>
+                <a href="https://instagram.com/teste" target="_blank" class="contato-card instagram">
+                    <h3>Instagram</h3>
+                    <p>@teste</p>
+                    <p class="cta-text">Acompanhe novidades →</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Sweet da Rua. Feito na rua. Feito direito.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
