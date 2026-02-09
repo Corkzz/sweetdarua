@@ -4,278 +4,597 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sweet da Rua - Doces Feitos Direito</title>
-    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fef5f3;
+            scroll-behavior: smooth;
+        }
+
+        .gradient-hero {
+            background: linear-gradient(135deg, #fbbf9e 0%, #f9a8d4 100%);
+        }
+
+        .gradient-btn {
+            background: linear-gradient(135deg, #db2777 0%, #f97316 100%);
+        }
+
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(219, 39, 119, 0.15), 0 8px 10px -6px rgba(219, 39, 119, 0.1);
+        }
+
+        .tab-active {
+            color: #db2777;
+            border-bottom: 3px solid #db2777;
+        }
+
+        @keyframes subtle-pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.9;
+            }
+        }
+
+        .pulse-animation {
+            animation: subtle-pulse 3s infinite ease-in-out;
+        }
+
+        .btn-attention {
+            transition: all 0.3s ease;
+        }
+
+        .btn-attention:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(219, 39, 119, 0.3);
+        }
+
+        .modal-bg {
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .review-card {
+            transition: transform 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
 </head>
-<body>
+<body class="min-h-screen text-slate-800">
+    <div id="toast" style="display:none" class="fixed bottom-10 left-1/2 -translate-x-1/2 px-6 py-3 rounded-2xl text-white font-bold shadow-2xl z-[1500] transition-all"></div>
+
+    <!-- HEADER -->
+    <header class="py-12 px-4 text-center gradient-hero text-white shadow-lg mb-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex justify-center mb-4">
+                <div class="p-3 bg-white/20 rounded-full border-2 border-white/40">
+                    <i data-lucide="candy" class="w-12 h-12 text-white"></i>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-2 uppercase">Sweet da Rua</h1>
+            <p class="text-white/90 font-semibold text-lg md:text-xl opacity-95 uppercase tracking-widest">feito na rua. feito direito.</p>
+            <p class="text-white/80 text-sm mt-3 max-w-2xl mx-auto">Doces de qualidade, feitos com cuidado e transparência</p>
+        </div>
+    </header>
+
     <!-- NAVEGAÇÃO -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="logo">Sweet da Rua</div>
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
-                <li><a href="#quem-somos" class="nav-link" data-section="quem-somos">Quem Somos</a></li>
-                <li><a href="#produtos" class="nav-link" data-section="produtos">Produtos</a></li>
-                <li><a href="#onde" class="nav-link" data-section="onde">Onde Encontrar</a></li>
-                <li><a href="#feedback" class="nav-link" data-section="feedback">Feedback</a></li>
-                <li><a href="#contato" class="nav-link" data-section="contato">Contato</a></li>
-            </ul>
+    <nav class="max-w-6xl mx-auto px-4 mb-10 border-b border-pink-200 text-center">
+        <div class="flex gap-2 md:gap-8 justify-center flex-wrap pb-4">
+            <button onclick="window.switchTab('home')" class="nav-btn pb-3 text-sm md:text-lg font-semibold tab-active transition-all cursor-pointer" data-tab="home">Home</button>
+            <button onclick="window.switchTab('quem-somos')" class="nav-btn pb-3 text-sm md:text-lg font-semibold text-pink-300 transition-all cursor-pointer" data-tab="quem-somos">Quem Somos</button>
+            <button onclick="window.switchTab('produtos')" class="nav-btn pb-3 text-sm md:text-lg font-semibold text-pink-300 transition-all cursor-pointer" data-tab="produtos">Produtos</button>
+            <button onclick="window.switchTab('onde')" class="nav-btn pb-3 text-sm md:text-lg font-semibold text-pink-300 transition-all cursor-pointer" data-tab="onde">Onde Encontrar</button>
+            <button onclick="window.switchTab('reviews')" class="nav-btn pb-3 text-sm md:text-lg font-semibold text-pink-300 transition-all cursor-pointer" data-tab="reviews">Reviews</button>
+            <button onclick="window.switchTab('contato')" class="nav-btn pb-3 text-sm md:text-lg font-semibold text-pink-300 transition-all cursor-pointer" data-tab="contato">Contato</button>
         </div>
     </nav>
 
-    <!-- HOME -->
-    <section id="home" class="section hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1>Sweet da Rua</h1>
-                <p class="slogan">feito na rua. feito direito.</p>
-                <p class="hero-text">Doces de qualidade, feitos com cuidado e transparência. Do vendedor ambulante para sua confiança.</p>
-                <button class="cta-button" onclick="scrollToSection('produtos')">Conheça os Produtos</button>
-            </div>
-            <div class="hero-image">
-                <img src="https://via.placeholder.com/400x300?text=Sweet+da+Rua" alt="Sweet da Rua">
-            </div>
-        </div>
-    </section>
-
-    <!-- QUEM SOMOS -->
-    <section id="quem-somos" class="section quem-somos">
-        <div class="container">
-            <h2>Quem Somos</h2>
-            <div class="content-box">
-                <p>Oi, eu sou o <strong>Lucas</strong>. Comecei a vender doces na rua porque acredito que qualidade e honestidade não têm que ser exclusivas de loja chique.</p>
-                <p>O projeto <strong>Sweet da Rua</strong> nasceu de uma ideia simples: transformar a venda ambulante em algo confiável, transparente e respeitoso.</p>
-                <h3>Nosso Compromisso</h3>
-                <ul class="commitment-list">
-                    <li>✓ Ingredientes selecionados</li>
-                    <li>✓ Higiene e cuidado em cada detalhe</li>
-                    <li>✓ Preço justo</li>
-                    <li>✓ Atendimento honesto</li>
-                    <li>✓ Espaço para sua opinião</li>
-                </ul>
-                <p style="margin-top: 20px; font-style: italic; color: #8b8b8b;">Não somos gourmet. Somos feito direito.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- PRODUTOS -->
-    <section id="produtos" class="section produtos">
-        <div class="container">
-            <h2>Produtos</h2>
-            
-            <div class="produtos-grid">
-                <!-- BROWNIE -->
-                <div class="produto-card">
-                    <div class="produto-imagem">
-                        <img src="https://via.placeholder.com/300x250?text=Brownie" alt="Brownie">
+    <!-- MAIN CONTENT -->
+    <main class="max-w-6xl mx-auto px-4 pb-20">
+        <!-- HOME -->
+        <section id="tab-home" class="section">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-16">
+                <div class="text-left">
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-db-pink mb-6 leading-tight">
+                        Doces que <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-orange-400">transformam</span> seu dia
+                    </h2>
+                    <p class="text-lg text-slate-700 mb-4 leading-relaxed">
+                        Cada doce é feito com ingredientes selecionados e muito cuidado. Compramos na rua, você confia no gosto.
+                    </p>
+                    <p class="text-slate-600 mb-8">
+                        Via QR Code você acompanha tudo: feedback de clientes reais, transparência total e um novo jeito de confiar em quem vende na rua.
+                    </p>
+                    <button onclick="window.switchTab('produtos')" class="gradient-btn text-white font-bold py-4 px-8 rounded-2xl shadow-lg hover:scale-105 transition-all uppercase tracking-wider flex items-center gap-2 btn-attention">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        Conhecer Produtos
+                    </button>
+                </div>
+                <div class="flex justify-center">
+                    <div class="p-4 bg-white rounded-3xl card-shadow border-2 border-pink-100">
+                        <img src="https://via.placeholder.com/400x400?text=Sweet+da+Rua" alt="Sweet da Rua" class="rounded-2xl w-full">
                     </div>
-                    <div class="produto-info">
-                        <h3>Brownie</h3>
-                        <p class="descricao">Denso, macio e com aquele ponto certo de chocolate.</p>
-                        <div class="ingredientes">
-                            <strong>Ingredientes principais:</strong>
-                            <p>Chocolate, manteiga, ovos, açúcar, farinha, cacau em pó</p>
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                <div class="bg-white p-8 rounded-3xl card-shadow border-2 border-pink-100 text-center">
+                    <div class="p-3 bg-pink-50 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="smile" class="w-8 h-8 text-pink-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-pink-600 mb-2">100%</h3>
+                    <p class="text-slate-600">Honesto</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl card-shadow border-2 border-pink-100 text-center">
+                    <div class="p-3 bg-pink-50 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-pink-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-pink-600 mb-2">100%</h3>
+                    <p class="text-slate-600">Higiênico</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl card-shadow border-2 border-pink-100 text-center">
+                    <div class="p-3 bg-pink-50 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="heart" class="w-8 h-8 text-pink-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-pink-600 mb-2">100%</h3>
+                    <p class="text-slate-600">Feito com Cuidado</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUEM SOMOS -->
+        <section id="tab-quem-somos" class="section hidden">
+            <div class="bg-white p-8 md:p-12 rounded-3xl card-shadow border-2 border-pink-100 max-w-4xl mx-auto text-center mb-16">
+                <div class="flex justify-center mb-8">
+                    <div class="p-3 bg-pink-50 rounded-full border-2 border-pink-100">
+                        <i data-lucide="user" class="w-16 h-16 text-pink-600"></i>
+                    </div>
+                </div>
+                <h2 class="text-4xl font-bold text-pink-600 mb-6 uppercase tracking-tight">Oi, eu sou o Lucas</h2>
+                <p class="text-lg text-slate-700 mb-6 leading-relaxed">
+                    Comecei a vender doces na rua porque acredito que qualidade e honestidade não têm que ser exclusivas de lojas chiques. Todo mundo merece confiar no que compra.
+                </p>
+                <p class="text-slate-600 mb-8 leading-relaxed">
+                    O projeto <strong>Sweet da Rua</strong> nasceu de uma ideia simples: transformar a venda ambulante em algo confiável, transparente e respeitoso com você.
+                </p>
+
+                <div class="bg-gradient-to-r from-pink-50 to-orange-50 p-8 rounded-2xl border-2 border-pink-100 mb-8">
+                    <h3 class="text-2xl font-bold text-pink-600 mb-6 uppercase flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle" class="w-6 h-6"></i>
+                        Nosso Compromisso
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-pink-600 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <p class="font-bold text-slate-800">Ingredientes Selecionados</p>
+                                <p class="text-sm text-slate-600">Qualidade acima de tudo</p>
+                            </div>
                         </div>
-                        <p class="nota">Os produtos podem variar conforme o dia</p>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-pink-600 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <p class="font-bold text-slate-800">Higiene Total</p>
+                                <p class="text-sm text-slate-600">Feito com cuidado</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-pink-600 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <p class="font-bold text-slate-800">Preço Justo</p>
+                                <p class="text-sm text-slate-600">Sem enganação</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-pink-600 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <p class="font-bold text-slate-800">Seu Feedback</p>
+                                <p class="text-sm text-slate-600">Sua opinião é importante</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-sm italic text-slate-500 font-semibold">Não somos gourmet. Somos feito direito.</p>
+            </div>
+        </section>
+
+        <!-- PRODUTOS -->
+        <section id="tab-produtos" class="section hidden">
+            <h2 class="text-4xl font-bold text-pink-600 mb-4 text-center uppercase">Nossos Doces</h2>
+            <p class="text-center text-slate-600 mb-12 text-lg">Cada um feito com amor e atenção aos detalhes</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- BROWNIE -->
+                <div class="bg-white rounded-3xl card-shadow border-2 border-pink-100 overflow-hidden hover:scale-[1.02] transition-transform">
+                    <div class="h-64 bg-gradient-to-br from-amber-100 to-orange-100 flex items-center justify-center">
+                        <img src="https://via.placeholder.com/300x250?text=Brownie" alt="Brownie" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-pink-600 mb-2">Brownie</h3>
+                        <p class="text-slate-700 mb-4 leading-relaxed">Denso, macio e com aquele ponto certo de chocolate que faz sua boca ficar d'água.</p>
+                        
+                        <div class="bg-pink-50 p-4 rounded-2xl mb-4 border border-pink-100">
+                            <p class="font-bold text-pink-600 text-sm uppercase mb-2 flex items-center gap-2">
+                                <i data-lucide="ingredient" class="w-4 h-4"></i>
+                                Ingredientes
+                            </p>
+                            <p class="text-sm text-slate-700">Chocolate, manteiga, ovos, açúcar, farinha, cacau em pó</p>
+                        </div>
+
+                        <p class="text-xs text-slate-500 italic">Os produtos podem variar conforme o dia</p>
                     </div>
                 </div>
 
                 <!-- BRIGADEIRO -->
-                <div class="produto-card">
-                    <div class="produto-imagem">
-                        <img src="https://via.placeholder.com/300x250?text=Brigadeiro" alt="Brigadeiro">
+                <div class="bg-white rounded-3xl card-shadow border-2 border-pink-100 overflow-hidden hover:scale-[1.02] transition-transform">
+                    <div class="h-64 bg-gradient-to-br from-amber-100 to-orange-100 flex items-center justify-center">
+                        <img src="https://via.placeholder.com/300x250?text=Brigadeiro" alt="Brigadeiro" class="w-full h-full object-cover">
                     </div>
-                    <div class="produto-info">
-                        <h3>Brigadeiro</h3>
-                        <p class="descricao">Cremoso, doce na medida certa, com cobertura de granulado.</p>
-                        <div class="ingredientes">
-                            <strong>Ingredientes principais:</strong>
-                            <p>Leite condensado, chocolate em pó, manteiga, granulado</p>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-pink-600 mb-2">Brigadeiro</h3>
+                        <p class="text-slate-700 mb-4 leading-relaxed">Cremoso, doce na medida certa, com cobertura de granulado que faz todo mundo querer mais.</p>
+                        
+                        <div class="bg-pink-50 p-4 rounded-2xl mb-4 border border-pink-100">
+                            <p class="font-bold text-pink-600 text-sm uppercase mb-2 flex items-center gap-2">
+                                <i data-lucide="ingredient" class="w-4 h-4"></i>
+                                Ingredientes
+                            </p>
+                            <p class="text-sm text-slate-700">Leite condensado, chocolate em pó, manteiga, granulado</p>
                         </div>
-                        <p class="nota">Os produtos podem variar conforme o dia</p>
+
+                        <p class="text-xs text-slate-500 italic">Os produtos podem variar conforme o dia</p>
                     </div>
                 </div>
 
-                <!-- PRÓXIMO PRODUTO (SPOILER) -->
-                <div class="produto-card spoiler">
-                    <div class="produto-imagem">
-                        <img src="https://via.placeholder.com/300x250?text=Próximo+Produto" alt="Em Breve">
-                    </div>
-                    <div class="produto-info">
-                        <h3>Em Breve</h3>
-                        <p class="descricao">Estamos preparando uma nova surpresa deliciosa para você.</p>
-                        <div class="em-breve">
-                            <p>Acompanhe nosso Instagram para saber em primeira mão! 🎉</p>
+                <!-- EM BREVE -->
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl card-shadow border-2 border-dashed border-pink-200 overflow-hidden flex flex-col">
+                    <div class="h-64 flex items-center justify-center bg-white/50 border-b-2 border-dashed border-pink-200">
+                        <div class="text-center">
+                            <i data-lucide="sparkles" class="w-16 h-16 text-pink-300 mx-auto mb-2"></i>
+                            <p class="font-bold text-pink-400 uppercase text-sm">Em Breve</p>
                         </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold text-pink-500 mb-2 text-center">Surpresa Deliciosa</h3>
+                        <p class="text-slate-600 mb-6 text-center leading-relaxed">Estamos preparando algo novo e incrível para você. Fique atento!</p>
+                        <p class="text-center text-pink-400 font-bold text-sm">Acompanhe o Instagram para ser o primeiro a saber 🎉</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ONDE ENCONTRAR -->
-    <section id="onde" class="section onde">
-        <div class="container">
-            <h2>Onde Me Encontrar</h2>
-            <div class="content-box">
-                <p style="margin-bottom: 30px; color: #666;">Geralmente você me encontra por aqui, mas os horários podem variar. Acompanhe o Instagram ou me chama no WhatsApp para saber onde vou estar!</p>
-                
-                <div class="locais-grid">
-                    <div class="local-card">
-                        <h3>📍 Praça Central</h3>
-                        <p><strong>Horário:</strong> Tardes</p>
-                        <p class="small">Geralmente de 14h em diante</p>
+        <!-- ONDE ENCONTRAR -->
+        <section id="tab-onde" class="section hidden">
+            <h2 class="text-4xl font-bold text-pink-600 mb-4 text-center uppercase">Onde Me Encontrar</h2>
+            <p class="text-center text-slate-600 mb-12 text-lg">Geralmente você me encontra por aqui, mas os horários podem variar</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white p-8 rounded-3xl card-shadow border-2 border-pink-100 text-center hover:scale-[1.02] transition-transform">
+                    <div class="p-4 bg-pink-50 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="map-pin" class="w-8 h-8 text-pink-600"></i>
                     </div>
-                    <div class="local-card">
-                        <h3>📍 Centro</h3>
-                        <p><strong>Horário:</strong> Sextas</p>
-                        <p class="small">Noites de sexta-feira</p>
-                    </div>
-                    <div class="local-card">
-                        <h3>📍 Saída da Escola</h3>
-                        <p><strong>Horário:</strong> Manhã</p>
-                        <p class="small">Horário de entrada e saída</p>
-                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">📍 Praça Central</h3>
+                    <p class="font-semibold text-pink-600 mb-2">Tardes</p>
+                    <p class="text-sm text-slate-600">Geralmente de 14h em diante</p>
                 </div>
 
-                <p style="margin-top: 30px; text-align: center; color: #8b8b8b; font-size: 14px;">
-                    💡 <strong>Dica:</strong> Me chama no WhatsApp para confirmar onde vou estar ou para encomendar!
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- FEEDBACK -->
-    <section id="feedback" class="section feedback">
-        <div class="container">
-            <h2>O Que Você Acha?</h2>
-            <p style="text-align: center; color: #666; margin-bottom: 30px;">Sua opinião é super importante. Deixe seu feedback e ajude a melhorar! 💙</p>
-            
-            <div class="feedback-container">
-                <form id="feedbackForm" class="feedback-form">
-                    <div class="form-group">
-                        <label for="nome">Seu Nome *</label>
-                        <input type="text" id="nome" name="nome" required>
+                <div class="bg-white p-8 rounded-3xl card-shadow border-2 border-pink-100 text-center hover:scale-[1.02] transition-transform">
+                    <div class="p-4 bg-pink-50 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="map-pin" class="w-8 h-8 text-pink-600"></i>
                     </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">📍 Centro</h3>
+                    <p class="font-semibold text-pink-600 mb-2">Sextas</p>
+                    <p class="text-sm text-slate-600">Noites de sexta-feira</p>
+                </div>
 
-                    <div class="form-group">
-                        <label for="onde-comprou">Onde comprou? *</label>
-                        <input type="text" id="onde-comprou" name="onde-comprou" placeholder="Ex: Praça Central" required>
+                <div class="bg-white p-8 rounded-3xl card-shadow border-2 border-pink-100 text-center hover:scale-[1.02] transition-transform">
+                    <div class="p-4 bg-pink-50 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="map-pin" class="w-8 h-8 text-pink-600"></i>
                     </div>
-
-                    <div class="form-group">
-                        <label for="horario">Aproximadamente que horário? *</label>
-                        <input type="text" id="horario" name="horario" placeholder="Ex: 15:30" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="produto">Qual produto você comprou? *</label>
-                        <select id="produto" name="produto" required>
-                            <option value="">-- Selecione --</option>
-                            <option value="Brownie">Brownie</option>
-                            <option value="Brigadeiro">Brigadeiro</option>
-                            <option value="Outro">Outro</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Qualidade do Produto *</label>
-                        <div class="rating-group">
-                            <input type="radio" id="qual-1" name="qualidade" value="1" required>
-                            <label for="qual-1">⭐</label>
-                            <input type="radio" id="qual-2" name="qualidade" value="2">
-                            <label for="qual-2">⭐⭐</label>
-                            <input type="radio" id="qual-3" name="qualidade" value="3">
-                            <label for="qual-3">⭐⭐⭐</label>
-                            <input type="radio" id="qual-4" name="qualidade" value="4">
-                            <label for="qual-4">⭐⭐⭐⭐</label>
-                            <input type="radio" id="qual-5" name="qualidade" value="5">
-                            <label for="qual-5">⭐⭐⭐⭐⭐</label>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Preço *</label>
-                        <div class="rating-group">
-                            <input type="radio" id="preco-1" name="preco" value="1" required>
-                            <label for="preco-1">⭐</label>
-                            <input type="radio" id="preco-2" name="preco" value="2">
-                            <label for="preco-2">⭐⭐</label>
-                            <input type="radio" id="preco-3" name="preco" value="3">
-                            <label for="preco-3">⭐⭐⭐</label>
-                            <input type="radio" id="preco-4" name="preco" value="4">
-                            <label for="preco-4">⭐⭐⭐⭐</label>
-                            <input type="radio" id="preco-5" name="preco" value="5">
-                            <label for="preco-5">⭐⭐⭐⭐⭐</label>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Atendimento *</label>
-                        <div class="rating-group">
-                            <input type="radio" id="atend-1" name="atendimento" value="1" required>
-                            <label for="atend-1">⭐</label>
-                            <input type="radio" id="atend-2" name="atendimento" value="2">
-                            <label for="atend-2">⭐⭐</label>
-                            <input type="radio" id="atend-3" name="atendimento" value="3">
-                            <label for="atend-3">⭐⭐⭐</label>
-                            <input type="radio" id="atend-4" name="atendimento" value="4">
-                            <label for="atend-4">⭐⭐⭐⭐</label>
-                            <input type="radio" id="atend-5" name="atendimento" value="5">
-                            <label for="atend-5">⭐⭐⭐⭐⭐</label>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="comentario">Deixe um comentário (opcional)</label>
-                        <textarea id="comentario" name="comentario" rows="4" placeholder="Sua opinião é valiosa..."></textarea>
-                    </div>
-
-                    <button type="submit" class="submit-button">Enviar Feedback</button>
-                </form>
-
-                <div id="feedbackMessage" class="feedback-message" style="display: none;">
-                    <p>✓ Obrigado pelo feedback! Sua opinião nos ajuda a crescer.</p>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">📍 Saída da Escola</h3>
+                    <p class="font-semibold text-pink-600 mb-2">Manhã</p>
+                    <p class="text-sm text-slate-600">Horário de entrada e saída</p>
                 </div>
             </div>
 
-            <!-- FEEDBACKS RECEBIDOS -->
-            <div class="feedbacks-recebidos">
-                <h3>Feedbacks dos Clientes</h3>
-                <div id="feedbacksList" class="feedbacks-list">
-                    <!-- Os feedbacks aparecem aqui -->
-                </div>
+            <div class="bg-gradient-to-r from-pink-50 to-orange-50 p-8 rounded-3xl card-shadow border-2 border-pink-100 text-center">
+                <i data-lucide="lightbulb" class="w-8 h-8 text-pink-600 mx-auto mb-3"></i>
+                <p class="text-slate-700 font-semibold">💡 <strong>Dica:</strong> Me chama no WhatsApp para confirmar onde vou estar ou para encomendar!</p>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CONTATO -->
-    <section id="contato" class="section contato">
-        <div class="container">
-            <h2>Quer Conversar?</h2>
-            <p style="text-align: center; color: #666; margin-bottom: 40px;">Quer encomendar, indicar para uma festa ou saber onde vou estar? Me chama!</p>
-            
-            <div class="contato-grid">
-                <a href="https://wa.me/5599999999999" target="_blank" class="contato-card whatsapp">
-                    <h3>WhatsApp</h3>
-                    <p>+99 9999-99999</p>
-                    <p class="cta-text">Clique para conversar →</p>
+        <!-- REVIEWS -->
+        <section id="tab-reviews" class="section hidden">
+            <h2 class="text-4xl font-bold text-pink-600 mb-4 text-center uppercase">O Que Você Acha?</h2>
+            <p class="text-center text-slate-600 mb-12 text-lg">Sua opinião é super importante. Veja o que outras pessoas estão dizendo!</p>
+
+            <div class="mb-12">
+                <button onclick="window.openModal('modal-add-review')" class="gradient-btn text-white font-bold py-4 px-8 rounded-2xl shadow-lg hover:scale-105 transition-all uppercase tracking-wider flex items-center gap-2 mx-auto btn-attention">
+                    <i data-lucide="message-square-plus" class="w-5 h-5"></i>
+                    Deixar seu Feedback
+                </button>
+            </div>
+
+            <div id="reviews-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Reviews serão carregadas aqui via JavaScript -->
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section id="tab-contato" class="section hidden">
+            <h2 class="text-4xl font-bold text-pink-600 mb-4 text-center uppercase">Quer Conversar?</h2>
+            <p class="text-center text-slate-600 mb-12 text-lg">Quer encomendar, indicar para uma festa ou saber onde vou estar?</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                <a href="https://wa.me/5599999999999" target="_blank" class="p-8 rounded-3xl card-shadow border-2 border-green-100 text-center hover:scale-[1.02] transition-transform bg-gradient-to-br from-green-50 to-emerald-50">
+                    <div class="p-4 bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="message-circle" class="w-8 h-8 text-green-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-green-700 mb-2">WhatsApp</h3>
+                    <p class="text-slate-600 font-semibold mb-4">+99 9999-99999</p>
+                    <p class="text-sm text-green-600 font-bold uppercase flex items-center justify-center gap-2">
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        Clique para conversar
+                    </p>
                 </a>
-                <a href="https://instagram.com/teste" target="_blank" class="contato-card instagram">
-                    <h3>Instagram</h3>
-                    <p>@teste</p>
-                    <p class="cta-text">Acompanhe novidades →</p>
+
+                <a href="https://instagram.com/teste" target="_blank" class="p-8 rounded-3xl card-shadow border-2 border-pink-100 text-center hover:scale-[1.02] transition-transform bg-gradient-to-br from-pink-50 to-rose-50">
+                    <div class="p-4 bg-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="camera" class="w-8 h-8 text-pink-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-pink-700 mb-2">Instagram</h3>
+                    <p class="text-slate-600 font-semibold mb-4">@teste</p>
+                    <p class="text-sm text-pink-600 font-bold uppercase flex items-center justify-center gap-2">
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        Acompanhe novidades
+                    </p>
                 </a>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2024 Sweet da Rua. Feito na rua. Feito direito.</p>
-        </div>
+    <footer class="py-10 text-center text-pink-400 text-sm uppercase tracking-tighter font-semibold border-t border-pink-100 mt-20">
+        <p>&copy; 2024 Sweet da Rua. Feito na rua. Feito direito. 💙</p>
     </footer>
 
-    <script src="script.js"></script>
+    <!-- MODAL: ADICIONAR REVIEW -->
+    <div id="modal-add-review" class="hidden fixed inset-0 z-[1100] flex items-center justify-center p-4 modal-bg">
+        <div class="bg-white rounded-3xl p-8 w-full max-w-md shadow-2xl">
+            <h3 class="text-2xl font-bold text-pink-600 mb-6 uppercase tracking-tight">Deixe seu Feedback</h3>
+            
+            <form id="form-add-review" onsubmit="event.preventDefault(); window.addReview();" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-pink-600 uppercase mb-2 ml-2">Seu Nome *</label>
+                    <input type="text" id="review-name" required class="w-full bg-slate-50 border-2 p-3 rounded-xl outline-none focus:border-pink-400">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-pink-600 uppercase mb-2 ml-2">Onde comprou? *</label>
+                    <input type="text" id="review-local" required placeholder="Ex: Praça Central" class="w-full bg-slate-50 border-2 p-3 rounded-xl outline-none focus:border-pink-400">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-pink-600 uppercase mb-2 ml-2">Que hora? *</label>
+                    <input type="text" id="review-time" required placeholder="Ex: 15:30" class="w-full bg-slate-50 border-2 p-3 rounded-xl outline-none focus:border-pink-400">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-pink-600 uppercase mb-2 ml-2">Qual produto? *</label>
+                    <select id="review-product" required class="w-full bg-slate-50 border-2 p-3 rounded-xl outline-none focus:border-pink-400">
+                        <option value="">-- Selecione --</option>
+                        <option value="Brownie">Brownie</option>
+                        <option value="Brigadeiro">Brigadeiro</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-pink-600 uppercase mb-2 ml-2">Como foi? *</label>
+                    <div class="flex gap-2 flex-wrap">
+                        <input type="radio" id="rating-1" name="rating" value="1" required hidden>
+                        <label for="rating-1" class="px-4 py-2 bg-slate-100 text-slate-600 rounded-lg font-bold cursor-pointer hover:bg-pink-100 transition">⭐</label>
+                        
+                        <input type="radio" id="rating-2" name="rating" value="2" hidden>
+                        <label for="rating-2" class="px-4 py-2 bg-slate-100 text-slate-600 rounded-lg font-bold cursor-pointer hover:bg-pink-100 transition">⭐⭐</label>
+                        
+                        <input type="radio" id="rating-3" name="rating" value="3" hidden>
+                        <label for="rating-3" class="px-4 py-2 bg-slate-100 text-slate-600 rounded-lg font-bold cursor-pointer hover:bg-pink-100 transition">⭐⭐⭐</label>
+                        
+                        <input type="radio" id="rating-4" name="rating" value="4" hidden>
+                        <label for="rating-4" class="px-4 py-2 bg-slate-100 text-slate-600 rounded-lg font-bold cursor-pointer hover:bg-pink-100 transition">⭐⭐⭐⭐</label>
+                        
+                        <input type="radio" id="rating-5" name="rating" value="5" hidden>
+                        <label for="rating-5" class="px-4 py-2 bg-slate-100 text-slate-600 rounded-lg font-bold cursor-pointer hover:bg-pink-100 transition">⭐⭐⭐⭐⭐</label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-pink-600 uppercase mb-2 ml-2">Comentário (opcional)</label>
+                    <textarea id="review-comment" class="w-full bg-slate-50 border-2 p-3 rounded-xl outline-none focus:border-pink-400 h-24"></textarea>
+                </div>
+
+                <button type="submit" class="w-full gradient-btn text-white font-bold py-3 rounded-xl shadow-lg transition active:scale-95 uppercase mt-6">Enviar Feedback</button>
+            </form>
+
+            <button onclick="window.closeModal('modal-add-review')" class="w-full text-slate-400 text-xs mt-4 uppercase font-semibold hover:text-pink-400 transition">Fechar janela</button>
+        </div>
+    </div>
+
+    <script>
+        // Dados de reviews
+        let reviews = JSON.parse(localStorage.getItem('sweetdarua_reviews') || '[]');
+
+        // Reviews iniciais de exemplo
+        if (reviews.length === 0) {
+            reviews = [
+                {
+                    name: "Maria Silva",
+                    local: "Praça Central",
+                    time: "15:30",
+                    product: "Brownie",
+                    rating: 5,
+                    comment: "Que brownie maravilhoso! Ainda está quente, você vê que foi feito com cuidado. Muito bom mesmo!",
+                    date: new Date().toLocaleDateString('pt-BR')
+                },
+                {
+                    name: "João Pedro",
+                    local: "Centro",
+                    time: "19:45",
+                    product: "Brigadeiro",
+                    rating: 5,
+                    comment: "Brigadeiro cremoso e gostoso! Lucas é super educado e entrega tudo com um sorriso.",
+                    date: new Date().toLocaleDateString('pt-BR')
+                },
+                {
+                    name: "Ana Costa",
+                    local: "Saída da Escola",
+                    time: "12:15",
+                    product: "Brownie",
+                    rating: 5,
+                    comment: "Compro direto! Meu filho adora. Já é cliente fiel. Recomendo muito!",
+                    date: new Date().toLocaleDateString('pt-BR')
+                }
+            ];
+            localStorage.setItem('sweetdarua_reviews', JSON.stringify(reviews));
+        }
+
+        // Funções
+        function switchTab(tabName) {
+            // Esconde todas as seções
+            const sections = document.querySelectorAll('[id^="tab-"]');
+            sections.forEach(section => section.classList.add('hidden'));
+
+            // Mostra a seção selecionada
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            // Atualiza navegação
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-pink-300');
+            });
+            event.target.classList.add('tab-active');
+            event.target.classList.remove('text-pink-300');
+
+            // Renderiza reviews se necessário
+            if (tabName === 'reviews') {
+                renderReviews();
+            }
+
+            // Scroll suave
+            setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function notify(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.className = `fixed bottom-10 left-1/2 -translate-x-1/2 px-6 py-3 rounded-2xl text-white font-bold shadow-2xl z-[1500] transition-all ${
+                type === 'error' ? 'bg-red-500' : type === 'success' ? 'bg-green-500' : 'bg-pink-500'
+            }`;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 4000);
+        }
+
+        function addReview() {
+            const name = document.getElementById('review-name').value.trim();
+            const local = document.getElementById('review-local').value.trim();
+            const time = document.getElementById('review-time').value.trim();
+            const product = document.getElementById('review-product').value;
+            const rating = document.querySelector('input[name="rating"]:checked')?.value;
+            const comment = document.getElementById('review-comment').value.trim();
+
+            if (!name || !local || !time || !product || !rating) {
+                notify('Preencha os campos obrigatórios!', 'error');
+                return;
+            }
+
+            const review = {
+                name,
+                local,
+                time,
+                product,
+                rating: parseInt(rating),
+                comment,
+                date: new Date().toLocaleDateString('pt-BR')
+            };
+
+            reviews.unshift(review);
+            localStorage.setItem('sweetdarua_reviews', JSON.stringify(reviews));
+
+            notify('Feedback enviado com sucesso! 💙', 'success');
+            document.getElementById('form-add-review').reset();
+            closeModal('modal-add-review');
+            renderReviews();
+        }
+
+        function renderReviews() {
+            const container = document.getElementById('reviews-list');
+            container.innerHTML = '';
+
+            if (reviews.length === 0) {
+                container.innerHTML = '<p class="text-center text-slate-400 italic col-span-full py-8">Nenhum feedback ainda. Seja o primeiro! 🎉</p>';
+                return;
+            }
+
+            reviews.forEach(review => {
+                const stars = '⭐'.repeat(review.rating);
+                const card = `
+                    <div class="bg-white p-6 rounded-3xl card-shadow border-2 border-pink-100 review-card">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <p class="font-bold text-slate-800">${review.name}</p>
+                                <p class="text-xs text-slate-500">${review.date}</p>
+                            </div>
+                            <span class="text-lg">${stars}</span>
+                        </div>
+                        <div class="flex gap-2 text-xs font-semibold text-slate-600 mb-3">
+                            <span class="bg-pink-50 px-2 py-1 rounded">${review.product}</span>
+                            <span class="bg-pink-50 px-2 py-1 rounded">${review.local}</span>
+                            <span class="bg-pink-50 px-2 py-1 rounded">${review.time}</span>
+                        </div>
+                        ${review.comment ? `<p class="text-slate-700 italic text-sm">"${review.comment}"</p>` : ''}
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+
+            lucide.createIcons();
+        }
+
+        // Fechar modal com ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modals = document.querySelectorAll('[id^="modal-"]');
+                modals.forEach(modal => modal.classList.add('hidden'));
+            }
+        });
+
+        // Inicializar ícones
+        lucide.createIcons();
+    </script>
 </body>
 </html>
